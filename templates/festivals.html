@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Festival guide — EventHub{% endblock %}
+{% block content %}
+<section class="page-hero festival-page-hero"><div class="container"><span class="eyebrow">TRADITIONS, STORIES & CELEBRATIONS</span><h1>Meet the festivals<br>that make a place.</h1><p>Explore cultural guides from Karnataka and beyond. Dates change year to year—always check official local announcements.</p></div></section>
+<section class="container content-overlap">
+  <form method="get" class="festival-filters"><div class="filter-search"><i class="fa-solid fa-magnifying-glass"></i><input name="q" value="{{ request.args.get('q','') }}" placeholder="Find a festival"></div><select name="state" aria-label="State"><option value="">All regions</option>{% for state in states %}<option {% if request.args.get('state')==state %}selected{% endif %}>{{ state }}</option>{% endfor %}</select><button class="btn btn-primary">Explore</button><a class="clear-filters" href="{{ url_for('festivals.index') }}">Clear</a></form>
+  <div class="row g-4 festival-grid">{% for festival in festivals %}<div class="col-md-6 col-xl-4">{% include '_festival_card.html' %}</div>{% else %}<div class="col-12 empty-state">No festival guides match that search.</div>{% endfor %}</div>
+</section>
+{% endblock %}

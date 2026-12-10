@@ -1,0 +1,14 @@
+<article class="event-card">
+  <a class="event-image" href="{{ url_for('events.detail', slug=event.slug) }}" {% if event.image_url %}style="background-image:url('{{ event.image_url }}')"{% endif %}>
+    {% if not event.image_url %}<div class="image-fallback"><i class="fa-solid fa-sparkles"></i></div>{% endif %}
+    {% if event.is_sample %}<span class="sample-badge">Sample</span>{% endif %}
+    <span class="price-badge">{{ 'Free' if event.is_free else '₹%.0f'|format(event.entry_fee) }}</span>
+  </a>
+  <div class="event-card-body">
+    <div class="event-meta"><span>{{ event.category.name }}</span><span>{{ format_event_time(event.starts_at, '%a, %d %b') }}</span></div>
+    <h3><a href="{{ url_for('events.detail', slug=event.slug) }}">{{ event.title }}</a></h3>
+    <p class="event-summary">{{ event.summary }}</p>
+    <div class="event-location"><i class="fa-solid fa-location-dot"></i>{{ event.venue }}, {{ event.city }}</div>
+    <a class="event-card-link" href="{{ url_for('events.detail', slug=event.slug) }}">Explore event <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</article>
