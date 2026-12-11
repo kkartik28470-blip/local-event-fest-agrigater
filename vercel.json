@@ -1,0 +1,14 @@
+{
+    project/
+│
+├── app.py
+├── config.py
+├── extensions.py
+├── requirements.txt
+├── vercel.json
+│
+├── routes/
+├── services/
+├── templates/
+└── static/
+}
